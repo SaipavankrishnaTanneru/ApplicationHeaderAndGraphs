@@ -3,10 +3,10 @@ import applicationnavtabsicon from "../../../assets/applicationnavtabsicon";
 import { NavLink, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useState } from "react";
 
-import DistributeForm from "./DistributeFrom"; 
-import CampusGraph from "../GraphComponent/CampusGraph";
-import DgmGraph from "../GraphComponent/DgmGraph";
-import ZoneGraph from "../GraphComponent/ZoneGraph";
+// Import AnalyticsGraph to replace individual graph components
+import AnalyticsGraph from "../../ApplicationComponents/GraphComponent/AnalyticsGraph"; 
+import DistributeForm from "./DistributeFrom";  // Assuming this is your form component
+
 import styleanim from "../../../assets/Group 16.png";
 import category from "../../../assets/Category.png";
 
@@ -18,9 +18,9 @@ const DistributeComponent = () => {
   };
 
   const distributetabs = [
-    { label: "Zone", path: "/application/distribute/zone", formType: "Zone" },
-    { label: "DGM", path: "/application/distribute/dgm", formType: "DGM" },
-    { label: "Campus", path: "/application/distribute/campus", formType: "Campus" },
+    { label: "Zone", path: "/application/distribute/zone", variant: "zone" },
+    { label: "DGM", path: "/application/distribute/dgm", variant: "dgm" },
+    { label: "Campus", path: "/application/distribute/campus", variant: "campus" },
   ];
 
   const location = useLocation();
@@ -49,7 +49,7 @@ const DistributeComponent = () => {
                   <NavLink
                     to={mode.path}
                     className="nav-link"
-                    onClick={() => handleTabChange(mode.formType)}
+                    onClick={() => handleTabChange(mode.variant)}
                   >
                     {mode.label}
                   </NavLink>
@@ -59,7 +59,7 @@ const DistributeComponent = () => {
           </div>
         </div>
 
-        {/* LEFT CONTENT ROUTES */}
+        {/* LEFT CONTENT ROUTES (Forms) */}
         <div className="distribute_nav_content">
           <Routes>
             <Route path="" element={<Navigate to="zone" replace />} />
@@ -78,9 +78,9 @@ const DistributeComponent = () => {
         </h2>
 
         <Routes>
-          <Route path="/zone" element={<ZoneGraph />} />
-          <Route path="/dgm" element={<DgmGraph />} />
-          <Route path="/campus" element={<CampusGraph />} />
+          <Route path="/zone" element={<AnalyticsGraph variant="zone" />} />
+          <Route path="/dgm" element={<AnalyticsGraph variant="dgm" />} />
+          <Route path="/campus" element={<AnalyticsGraph variant="campus" />} />
         </Routes>
 
         <figure className="styleanim-wrapper mt-2">

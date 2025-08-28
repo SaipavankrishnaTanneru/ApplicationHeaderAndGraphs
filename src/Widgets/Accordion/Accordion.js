@@ -21,7 +21,7 @@ const AccordionWidget = ({ id, title, header, children }) => {
         expanded ? styles.accordionExpanded : ""
       }`}
       sx={{
-        "&:before": { display: "none" }, // removes MUI default divider line
+        "&:before": { display: "none" }, 
       }}
     >
       <AccordionSummary

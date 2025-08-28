@@ -1,38 +1,38 @@
-.campus_graph {
-  border-radius: 10px !important;
+.analytics_wrapper {
+  border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0);
   background: rgba(255, 255, 255, 0.3);
   backdrop-filter: blur(9.1px);
   transition: all 0.2s ease-in-out;
 }
 
-.campus_header_wrapper {
+.analytics_header_wrapper {
   width: 100%;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 10px;
+  padding: 10px 14px;
 }
 
-.campus_header_left {
+.analytics_header_left {
   display: flex;
   align-items: center;
 }
 
-.campus_header_right {
+.analytics_header_right {
   width: 100%;
 }
 
-.campus_header_icon {
+.analytics_header_icon {
   width: 22px;
   height: 22px;
   filter: drop-shadow(1px 1px 2px #aaa);
 }
 
-.campus_header_title {
-  color: #2D2D2D;
+.analytics_header_title {
+  color: #2d2d2d;
   font-size: 14px;
   font-weight: 400;
   line-height: normal;
-    margin-left: 12px;
+  margin-left: 12px;
 }
